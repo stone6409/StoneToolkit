@@ -1,5 +1,6 @@
 ﻿<Solution>
   <Folder Name="/src/">
     <Project Path="src/StoneToolkit.Common/StoneToolkit.Common.csproj" />
+    <Project Path="src/StoneToolkit.Extension/StoneToolkit.Extension.csproj" />
   </Folder>
 </Solution>
