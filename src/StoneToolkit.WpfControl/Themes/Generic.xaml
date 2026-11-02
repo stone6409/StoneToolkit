@@ -1,0 +1,15 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="StoneToolkit.WpfControl;component/MarkdownEditor/Themes/Generic.xaml" />
+        <ResourceDictionary Source="StoneToolkit.WpfControl;component/SplitLayoutControl/Themes/Generic.xaml" />
+        <ResourceDictionary Source="StoneToolkit.WpfControl;component/NumericUpDown/Themes/Generic.xaml" />
+        <ResourceDictionary Source="StoneToolkit.WpfControl;component/Colors/Themes/ColorCanvas.xaml" />
+        <ResourceDictionary Source="StoneToolkit.WpfControl;component/Colors/Themes/ColorPalette.xaml" />
+        <ResourceDictionary Source="StoneToolkit.WpfControl;component/Colors/Themes/ColorPicker.xaml" />
+        <ResourceDictionary Source="StoneToolkit.WpfControl;component/PropertyGrid/Themes/PropertyGrid.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>
