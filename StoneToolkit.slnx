@@ -6,5 +6,6 @@
     <Project Path="src/StoneToolkit.Web/StoneToolkit.Web.csproj" />
     <Project Path="src/StoneToolkit.WpfCommon/StoneToolkit.WpfCommon.csproj" />
     <Project Path="src/StoneToolkit.WpfControl/StoneToolkit.WpfControl.csproj" />
+    <Project Path="src/StoneToolkit.WpfShape/StoneToolkit.WpfShape.csproj" />
   </Folder>
 </Solution>
