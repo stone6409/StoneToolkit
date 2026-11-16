@@ -8,5 +8,6 @@
     <Project Path="src/StoneToolkit.WpfControl/StoneToolkit.WpfControl.csproj" />
     <Project Path="src/StoneToolkit.WpfCustomControl/StoneToolkit.WpfCustomControl.csproj" />
     <Project Path="src/StoneToolkit.WpfShape/StoneToolkit.WpfShape.csproj" />
+    <Project Path="src/StoneToolkit.WpfUserControl/StoneToolkit.WpfUserControl.csproj" />
   </Folder>
 </Solution>
