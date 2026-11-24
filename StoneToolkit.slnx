@@ -10,4 +10,24 @@
     <Project Path="src/StoneToolkit.WpfShape/StoneToolkit.WpfShape.csproj" />
     <Project Path="src/StoneToolkit.WpfUserControl/StoneToolkit.WpfUserControl.csproj" />
   </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/MessengerDemo/MessengerDemo.csproj" />
+    <Project Path="samples/MessengerWpfDemo/MessengerWpfDemo.csproj" />
+    <Project Path="samples/PropertyGridDemo/PropertyGridDemo.csproj" />
+    <Project Path="samples/SerilogDemo/SerilogDemo.csproj" />
+    <Project Path="samples/SplitLayoutDemo/SplitLayoutDemo.csproj" />
+    <Project Path="samples/SvgConverter/SvgConverter.csproj" Id="d1b291fe-a21b-4c27-930d-39cc2c963e13" />
+    <Project Path="samples/SvgToXamlDemo/SvgToXamlDemo.csproj" />
+    <Project Path="samples/SvgToXamlDemo2/SvgToXamlDemo2.csproj" />
+  </Folder>
+  <Folder Name="/samples/WpfShape/">
+    <Project Path="samples/WpfShape/CustomShape/CustomShape.csproj" />
+    <Project Path="samples/WpfShape/SimpleShape/SimpleShape.csproj" />
+    <Project Path="samples/WpfShape/WpfArcDemo/WpfArcDemo.csproj" />
+    <Project Path="samples/WpfShape/WpfFontExample/WpfFontExample.csproj" />
+    <Project Path="samples/WpfShape/WpfRulerExample/WpfRulerExample.csproj" />
+    <Project Path="samples/WpfShape/WpfShapeDemo/WpfShapeDemo.csproj" />
+    <Project Path="samples/WpfShape/WpfShapeDemo2/WpfShapeDemo2.csproj" />
+    <Project Path="samples/WpfShape/WpfTextExample/WpfTextExample.csproj" />
+  </Folder>
 </Solution>
