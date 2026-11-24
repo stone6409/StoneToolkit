@@ -20,6 +20,7 @@ StoneToolkit/
 | `StoneToolkit.Web` | net9.0 | Web / server-side infrastructure |
 | `StoneToolkit.WpfCommon` | net9.0-windows; net472 | Common WPF infrastructure |
 | `StoneToolkit.WpfControl` | net9.0-windows; net472 | Custom WPF controls |
+| `StoneToolkit.WpfCustomControl` | net9.0-windows | Templated custom controls |
 | `StoneToolkit.WpfShape` | net9.0-windows | WPF shape drawing |
 | `StoneToolkit.WpfUserControl` | net9.0-windows; net472 | WPF user controls |
 
@@ -30,7 +31,8 @@ Common ──┬─→ Extension
          ├─→ Web
          ├─→ WpfCommon ──┬─→ WpfUserControl
          │               │
-         └───────────────┴─→ WpfControl ──→ WpfUserControl
+         └───────────────┴─→ WpfControl ──┬─→ WpfUserControl
+                                          └─→ WpfCustomControl
 
 OpenAi    (standalone)
 WpfShape  (standalone)
