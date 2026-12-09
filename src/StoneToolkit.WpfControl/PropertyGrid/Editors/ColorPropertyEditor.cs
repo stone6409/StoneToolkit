@@ -12,8 +12,6 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
             ColorPicker colorPicker = new ColorPicker();
             colorPicker.IsEnabled = !propertyItem.IsReadOnly;
 
-            BindDropDownButtonVisibility(propertyItem, colorPicker, ColorPicker.IsShowDropDownButtonProperty);
-
             return colorPicker;
         }
 

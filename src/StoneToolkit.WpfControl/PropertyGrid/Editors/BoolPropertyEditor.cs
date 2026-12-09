@@ -18,8 +18,6 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
             comboBox.IsEnabled = !propertyItem.IsReadOnly;
             comboBox.ItemsSource = OptionValues;
 
-            BindDropDownButtonVisibility(propertyItem, comboBox, PropertyGridEditorComboBox.IsShowDropDownButtonProperty);
-
             return comboBox;
         }
 

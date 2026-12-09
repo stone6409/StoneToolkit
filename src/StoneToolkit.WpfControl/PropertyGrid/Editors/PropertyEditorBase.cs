@@ -49,7 +49,13 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
             return null;
         }
 
-        /// <summary>把编辑器的"显示下拉按钮"开关绑定到属性项的选中状态。</summary>
+        /// <summary>
+        /// 把编辑器的"显示下拉按钮"开关绑定到属性项的选中状态。
+        /// <para>
+        /// 内置的下拉类编辑器（布尔 / 枚举 / 颜色）已改为常驻显示下拉按钮，不再调用此方法；
+        /// 保留给需要「选中后才出现下拉按钮」的自定义编辑器使用。
+        /// </para>
+        /// </summary>
         protected static void BindDropDownButtonVisibility(PropertyItem propertyItem, DependencyObject target, DependencyProperty property)
         {
             Binding binding = new Binding("IsSelected");

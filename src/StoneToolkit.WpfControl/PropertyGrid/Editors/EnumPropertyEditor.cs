@@ -21,8 +21,6 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
             comboBox.DisplayMemberPath = "Key";
             comboBox.SelectedValuePath = "Value";
 
-            BindDropDownButtonVisibility(propertyItem, comboBox, PropertyGridEditorComboBox.IsShowDropDownButtonProperty);
-
             return comboBox;
         }
 
