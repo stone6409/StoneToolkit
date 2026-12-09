@@ -7,7 +7,7 @@ using StoneToolkit.WpfControl.PropertyGrid.Model;
 namespace StoneToolkit.WpfControl.PropertyGrid.Editors
 {
     /// <summary>
-    /// 编辑器解析表：特性优先，其次按类型注册表，最后按类型转换能力兜底。
+    /// 编辑器解析表：特性优先，其次按属性注册表，再次按类型注册表，最后按类型转换能力兜底。
     /// </summary>
     internal static class EditorRegistry
     {
@@ -24,6 +24,12 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
             if (fromAttribute != null)
             {
                 return fromAttribute;
+            }
+
+            PropertyEditorBase fromRegistry = PropertyEditorRegistry.Resolve(node);
+            if (fromRegistry != null)
+            {
+                return fromRegistry;
             }
 
             Type valueType = node.ValueType;
