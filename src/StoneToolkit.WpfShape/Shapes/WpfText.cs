@@ -211,6 +211,8 @@ namespace StoneToolkit.WpfShape.Shapes
             Typeface typeface = new Typeface(Font.FontFamily, Font.FontStyle, Font.FontWeight, FontStretches.Normal);
             FormattedText formattedText = new FormattedText(text, Culture, FlowDirection, typeface, Font.FontSize, Foreground, 1);
 
+            ApplyTextDecorations(formattedText, Font);
+
             //formattedText.SetFontFamily(FontFamily);
             //formattedText.SetFontStyle(FontStyle);
             //formattedText.SetFontWeight(FontWeight);
@@ -219,6 +221,29 @@ namespace StoneToolkit.WpfShape.Shapes
             //formattedText.SetForegroundBrush(Foreground);
 
             return formattedText;
+        }
+
+        /// <summary>按 <see cref="Font.IsStrikethrough"/> / <see cref="Font.IsUnderline"/> 设置装饰线。</summary>
+        private static void ApplyTextDecorations(FormattedText formattedText, Font font)
+        {
+            if (!font.IsUnderline && !font.IsStrikethrough)
+            {
+                return;
+            }
+
+            TextDecorationCollection decorations = new TextDecorationCollection();
+
+            if (font.IsUnderline)
+            {
+                decorations.Add(TextDecorations.Underline[0]);
+            }
+
+            if (font.IsStrikethrough)
+            {
+                decorations.Add(TextDecorations.Strikethrough[0]);
+            }
+
+            formattedText.SetTextDecorations(decorations);
         }
     }
 }
