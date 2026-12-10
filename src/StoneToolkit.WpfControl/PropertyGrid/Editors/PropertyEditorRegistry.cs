@@ -24,6 +24,9 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
         private static readonly Dictionary<Type, Dictionary<string, Func<PropertyEditorBase>>> Factories =
             new Dictionary<Type, Dictionary<string, Func<PropertyEditorBase>>>();
 
+        private static readonly Dictionary<Type, Func<PropertyEditorBase>> ValueTypeFactories =
+            new Dictionary<Type, Func<PropertyEditorBase>>();
+
         /// <summary>为指定类型的指定属性注册编辑器工厂；同键重复注册时后者覆盖前者。</summary>
         public static void Register(Type ownerType, string propertyName, Func<PropertyEditorBase> factory)
         {
@@ -86,6 +89,71 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
 
                 return removed;
             }
+        }
+
+        /// <summary>
+        /// 按「属性值类型」注册编辑器工厂：所有该类型（含派生类）的属性共用同一编辑器，
+        /// 无需逐个属性登记。同类型重复注册时后者覆盖前者。
+        /// </summary>
+        public static void RegisterValueType(Type valueType, Func<PropertyEditorBase> factory)
+        {
+            if (valueType == null)
+            {
+                throw new ArgumentNullException("valueType");
+            }
+
+            if (factory == null)
+            {
+                throw new ArgumentNullException("factory");
+            }
+
+            lock (SyncRoot)
+            {
+                ValueTypeFactories[valueType] = factory;
+            }
+        }
+
+        /// <summary>移除按值类型的注册；返回是否确实存在该注册项。</summary>
+        public static bool UnregisterValueType(Type valueType)
+        {
+            if (valueType == null)
+            {
+                return false;
+            }
+
+            lock (SyncRoot)
+            {
+                return ValueTypeFactories.Remove(valueType);
+            }
+        }
+
+        /// <summary>按节点声明的值类型解析编辑器（沿基类链回溯）；未注册时返回 <c>null</c>。</summary>
+        internal static PropertyEditorBase ResolveByValueType(PropertyNode node)
+        {
+            if (node == null)
+            {
+                return null;
+            }
+
+            Type valueType = node.ValueType;
+            if (valueType == null)
+            {
+                return null;
+            }
+
+            lock (SyncRoot)
+            {
+                for (Type type = valueType; type != null; type = type.BaseType)
+                {
+                    Func<PropertyEditorBase> factory;
+                    if (ValueTypeFactories.TryGetValue(type, out factory))
+                    {
+                        return factory();
+                    }
+                }
+            }
+
+            return null;
         }
 
         /// <summary>按节点解析已注册的编辑器；未注册时返回 <c>null</c>。</summary>

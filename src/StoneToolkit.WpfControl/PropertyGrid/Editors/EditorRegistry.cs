@@ -32,6 +32,12 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
                 return fromRegistry;
             }
 
+            PropertyEditorBase fromValueType = PropertyEditorRegistry.ResolveByValueType(node);
+            if (fromValueType != null)
+            {
+                return fromValueType;
+            }
+
             Type valueType = node.ValueType;
 
             Func<PropertyEditorBase> factory;
