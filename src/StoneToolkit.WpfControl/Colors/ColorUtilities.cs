@@ -15,21 +15,116 @@ namespace StoneToolkit.WpfControl
 
         public static readonly Dictionary<string, Color> SystemColors = GetSystemColors();
 
+        /// <summary>
+        /// 系统色名的固定匹配顺序（与 <see cref="GetSystemColors"/> 的插入顺序一致）。
+        /// <para>
+        /// <see cref="Dictionary{TKey,TValue}"/> 的枚举顺序未定义，且多个系统色可能取值相同
+        /// （如浅色主题下 Window / Menu / HighlightText 都是纯白），
+        /// 因此必须用显式顺序匹配，保证结果确定。
+        /// </para>
+        /// </summary>
+        private static readonly string[] SystemColorOrder = new string[]
+        {
+            "Window",
+            "ScrollBar",
+            "MenuText",
+            "MenuHighlight",
+            "MenuBar",
+            "Menu",
+            "InfoText",
+            "Info",
+            "InactiveCaptionText",
+            "InactiveCaption",
+            "InactiveBorder",
+            "HotTrack",
+            "HighlightText",
+            "Highlight",
+            "GrayText",
+            "GradientInactiveCaption",
+            "GradientActiveCaption",
+            "Desktop",
+            "ControlText",
+            "ControlLightLight",
+            "ControlLight",
+            "ControlDarkDark",
+            "ControlDark",
+            "Control",
+            "AppWorkspace",
+            "ActiveCaptionText",
+            "ActiveCaption",
+            "WindowFrame",
+            "WindowText",
+        };
+
+        /// <summary>
+        /// WPF 已知色名（<see cref="Colors"/>）的固定匹配顺序，取自反射属性顺序，保证结果确定。
+        /// </summary>
+        private static readonly string[] KnownColorOrder = GetKnownColorOrder();
+
+        /// <summary>
+        /// 颜色的英文原名。
+        /// <para>
+        /// 匹配优先级：WPF 已知色（White / Black / Red …）→ 系统色（Window / MenuHighlight …）→ 十六进制字符串。
+        /// 已知色优先是因为系统色名是「主题角色名」（如 WindowText），用它给用户选的颜色命名会误导；
+        /// 系统色仅作为没有同名标准色时的兜底。
+        /// </para>
+        /// </summary>
         public static string GetColorName(this Color color)
         {
-            string colorName = SystemColors.Where(kvp => kvp.Value.Equals(color)).Select(kvp => kvp.Key).FirstOrDefault();
+            string colorName = FindKnownColorName(color);
 
             if (string.IsNullOrEmpty(colorName))
             {
-                colorName = KnownColors.Where(kvp => kvp.Value.Equals(color)).Select(kvp => kvp.Key).FirstOrDefault();
+                colorName = FindSystemColorName(color);
+            }
 
-                if (string.IsNullOrEmpty(colorName))
-                {
-                    colorName = color.ToString();
-                }
+            if (string.IsNullOrEmpty(colorName))
+            {
+                colorName = color.ToString();
             }
 
             return colorName;
+        }
+
+        private static string FindKnownColorName(Color color)
+        {
+            for (int i = 0; i < KnownColorOrder.Length; i++)
+            {
+                string name = KnownColorOrder[i];
+
+                Color knownColor;
+                if (KnownColors.TryGetValue(name, out knownColor) && knownColor.Equals(color))
+                {
+                    return name;
+                }
+            }
+
+            return null;
+        }
+
+        private static string FindSystemColorName(Color color)
+        {
+            for (int i = 0; i < SystemColorOrder.Length; i++)
+            {
+                string name = SystemColorOrder[i];
+
+                Color systemColor;
+                if (SystemColors.TryGetValue(name, out systemColor) && systemColor.Equals(color))
+                {
+                    return name;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 颜色的中文显示名：先取英文原名，再经 <see cref="ColorNameLocalizer"/> 转换。
+        /// <para>英文原名请继续使用 <see cref="GetColorName"/>。</para>
+        /// </summary>
+        public static string GetColorDisplayName(this Color color)
+        {
+            return ColorNameLocalizer.ToChinese(color.GetColorName());
         }
 
         public static string FormatColorString(string stringToFormat, bool isUsingAlphaChannel)
@@ -46,6 +141,19 @@ namespace StoneToolkit.WpfControl
         {
             PropertyInfo[] colorProperties = typeof(Colors).GetProperties(BindingFlags.Static | BindingFlags.Public);
             return colorProperties.ToDictionary(p => p.Name, p => (Color)p.GetValue(null, null));
+        }
+
+        private static string[] GetKnownColorOrder()
+        {
+            PropertyInfo[] colorProperties = typeof(Colors).GetProperties(BindingFlags.Static | BindingFlags.Public);
+            string[] names = new string[colorProperties.Length];
+
+            for (int i = 0; i < colorProperties.Length; i++)
+            {
+                names[i] = colorProperties[i].Name;
+            }
+
+            return names;
         }
 
         private static Dictionary<string, Color> GetSystemColors()

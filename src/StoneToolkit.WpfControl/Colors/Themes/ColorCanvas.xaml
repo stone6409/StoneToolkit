@@ -253,7 +253,7 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="44" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="R" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="红" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
                                     <Slider x:Name="PART_RSlider" Maximum="255" SmallChange="1" LargeChange="10" TickFrequency="1"
                                             Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Margin="4,6,4,6"
                                             Style="{StaticResource ColorCanvasSliderStyle}" Value="{Binding R, RelativeSource={RelativeSource TemplatedParent}}">
@@ -262,7 +262,7 @@
                                                          Maximum="255" VerticalAlignment="Center" Background="Transparent" Foreground="{TemplateBinding Foreground}">
                                     </local:NumericUpDown>
 
-                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="G" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="绿" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
                                     <Slider x:Name="PART_GSlider" Maximum="255" SmallChange="1" LargeChange="10" TickFrequency="1"
                                             Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="4,6,4,6"
                                             Style="{StaticResource ColorCanvasSliderStyle}" Value="{Binding G, RelativeSource={RelativeSource TemplatedParent}}">
@@ -271,7 +271,7 @@
                                                          Maximum="255" VerticalAlignment="Center" Background="Transparent" Foreground="{TemplateBinding Foreground}">
                                     </local:NumericUpDown>
 
-                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="B" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="蓝" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
                                     <Slider x:Name="PART_BSlider" Maximum="255" SmallChange="1" LargeChange="10" TickFrequency="1"
                                             Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="4,6,4,6"
                                             Style="{StaticResource ColorCanvasSliderStyle}" Value="{Binding B, RelativeSource={RelativeSource TemplatedParent}}">
@@ -280,7 +280,7 @@
                                                          Maximum="255" VerticalAlignment="Center" Background="Transparent" Foreground="{TemplateBinding Foreground}">
                                     </local:NumericUpDown>
 
-                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="A" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="透明度" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"
                                                Visibility="{Binding Path=UsingAlphaChannel, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}}">
                                     </TextBlock>
                                     <Slider x:Name="PART_OpacitySlider" Grid.Row="3" Grid.Column="1" Maximum="255" SmallChange="1" LargeChange="10"

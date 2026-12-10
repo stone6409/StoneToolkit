@@ -12,11 +12,11 @@
     <converters:ColorToSolidColorBrushConverter x:Key="ColorToSolidColorBrushConverter" />
 
     <Style x:Key="ColorItemContainerStyle" TargetType="{x:Type ListBoxItem}">
-        <Setter Property="ToolTip" Value="{Binding Name}" />
+        <Setter Property="ToolTip" Value="{Binding DisplayName}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                    <Grid x:Name="mainGrid" ToolTip="{Binding Name}">
+                    <Grid x:Name="mainGrid" ToolTip="{Binding DisplayName}">
                         <Grid.Resources>
                             <Style TargetType="ToolTip">
                                 <Style.Triggers>
@@ -100,7 +100,7 @@
                                     <RowDefinition />
                                     <RowDefinition />
                                 </Grid.RowDefinitions>
-                                <TextBlock Text="Theme Colors" Margin="0,0,0,1" Padding="2" />
+                                <TextBlock Text="主题颜色" Margin="0,0,0,1" Padding="2" />
                                 <ListBox x:Name="PART_BaseThemeColors" Grid.Row="1" ItemsSource="{Binding BaseThemeColors, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ColorListStyle}" />
                                 <ListBox x:Name="PART_SubThemeColors" Grid.Row="2" Margin="0,5,0,0" ItemsSource="{Binding SubThemeColors, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ColorListStyle}" />
                             </Grid>
@@ -111,7 +111,7 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition />
                                 </Grid.RowDefinitions>
-                                <TextBlock Text="Standard Colors" Margin="0,0,0,1" Padding="2" />
+                                <TextBlock Text="标准颜色" Margin="0,0,0,1" Padding="2" />
                                 <ListBox x:Name="PART_StandardColors" Grid.Row="1" ItemsSource="{Binding StandardColors, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ColorListStyle}" />
                             </Grid>
 
@@ -121,7 +121,7 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition />
                                 </Grid.RowDefinitions>
-                                <TextBlock Text="Recent Colors" Margin="0,0,0,1" Padding="2" />
+                                <TextBlock Text="最近使用" Margin="0,0,0,1" Padding="2" />
                                 <ListBox x:Name="PART_RecentColors" Grid.Row="1" ItemsSource="{Binding RecentColors, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ColorListStyle}" />
                             </Grid>
 
@@ -142,7 +142,7 @@
             <Border Width="20" Margin="1,1" BorderThickness="1" BorderBrush="Black" Background="{StaticResource CheckerBrush}">
                 <Rectangle Fill="{Binding Color, Converter={StaticResource ColorToSolidColorBrushConverter}}" />
             </Border>
-            <TextBlock Grid.Column="1" Margin="4,0,0,0" Text="{Binding Name}" VerticalAlignment="Center" HorizontalAlignment="Stretch" />
+            <TextBlock Grid.Column="1" Margin="4,0,0,0" Text="{Binding DisplayName}" VerticalAlignment="Center" HorizontalAlignment="Stretch" />
         </Grid>
     </DataTemplate>
 

@@ -68,11 +68,34 @@ namespace StoneToolkit.WpfControl
 
         private void OnSelectedColorChanged(Color? oldValue, Color? newValue)
         {
-            SelectedColorText = GetFormatedColorString(newValue);
+            UpdateColorTexts(newValue);
 
             RoutedPropertyChangedEventArgs<Color?> args = new RoutedPropertyChangedEventArgs<Color?>(oldValue, newValue);
             args.RoutedEvent = SelectedColorChangedEvent;
             RaiseEvent(args);
+        }
+
+        #endregion
+
+        #region SelectedColorName
+
+        public static readonly DependencyProperty SelectedColorNameProperty =
+            DependencyProperty.Register("SelectedColorName", typeof(string), typeof(ColorPicker), new UIPropertyMetadata(string.Empty));
+
+        /// <summary>
+        /// 当前颜色的<b>英文原名</b>（系统色名 / WPF 已知色名 / 十六进制字符串），供代码使用。
+        /// <para>界面显示请绑定 <see cref="SelectedColorText"/>（中文）。</para>
+        /// </summary>
+        public string SelectedColorName
+        {
+            get
+            {
+                return (string)GetValue(SelectedColorNameProperty);
+            }
+            protected set
+            {
+                SetValue(SelectedColorNameProperty, value);
+            }
         }
 
         #endregion
@@ -143,7 +166,7 @@ namespace StoneToolkit.WpfControl
 
         private void OnUsingAlphaChannelChanged()
         {
-            SelectedColorText = GetFormatedColorString(SelectedColor);
+            UpdateColorTexts(SelectedColor);
         }
 
         #endregion
@@ -344,18 +367,26 @@ namespace StoneToolkit.WpfControl
 
             if (_colorPalette != null)
             {
-                _colorPalette.UpdateRecentColors(new ColorItem(SelectedColor, SelectedColorText));
+                _colorPalette.UpdateRecentColors(new ColorItem(SelectedColor, SelectedColorName));
             }
         }
 
-        private string GetFormatedColorString(Color? colorToFormat)
+        /// <summary>
+        /// 同步颜色的显示文本：<see cref="SelectedColorName"/> 保留英文原名，
+        /// <see cref="SelectedColorText"/> 使用中文显示名。
+        /// </summary>
+        private void UpdateColorTexts(Color? colorToFormat)
         {
             if ((colorToFormat == null) || !colorToFormat.HasValue)
             {
-                return string.Empty;
+                SelectedColorName = string.Empty;
+                SelectedColorText = string.Empty;
+                return;
             }
 
-            return ColorUtilities.FormatColorString(colorToFormat.Value.GetColorName(), UsingAlphaChannel);
+            SelectedColorName = colorToFormat.Value.GetColorName();
+            SelectedColorText = ColorUtilities.FormatColorString(
+                colorToFormat.Value.GetColorDisplayName(), UsingAlphaChannel);
         }
     }
 }

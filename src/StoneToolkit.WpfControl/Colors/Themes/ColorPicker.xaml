@@ -24,7 +24,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Border Width="20" Margin="1,1" BorderThickness="1" Background="{StaticResource CheckerBrush}">
+                            <Border Width="20" Margin="1,1" BorderThickness="1" BorderBrush="#FF808080" Background="{StaticResource CheckerBrush}">
                                 <Rectangle Fill="{Binding SelectedColor, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ColorToSolidColorBrushConverter}}" />
                             </Border>
                             <TextBox Grid.Column="1" Text="{TemplateBinding SelectedColorText}" IsReadOnly="True" VerticalContentAlignment="Center"
@@ -41,13 +41,13 @@
                                IsOpen="{Binding ElementName=PART_ColorPickerToggleButton, Path=IsChecked}" StaysOpen="False">
                             <Border Background="White">
                                 <TabControl x:Name="ColorPickerTabControl" Height="280">
-                                    <TabItem x:Name="StandardTabItem" Header="Standard">
+                                    <TabItem x:Name="StandardTabItem" Header="标准">
                                         <local:ColorPalette x:Name="PART_ColorPalette" SelectedColor="{Binding SelectedColor, RelativeSource={RelativeSource TemplatedParent}}" />
                                     </TabItem>
-                                    <TabItem x:Name="SystemTabItem" Header="System">
+                                    <TabItem x:Name="SystemTabItem" Header="系统">
                                         <local:SystemColorPalette x:Name="PART_SystemColorPalette" SelectedColor="{Binding SelectedColor, RelativeSource={RelativeSource TemplatedParent}}" SystemColorsSortingMode="Alphabetical" />
                                     </TabItem>
-                                    <TabItem x:Name="AdvancedTabItem" Header="Advanced">
+                                    <TabItem x:Name="AdvancedTabItem" Header="自定义">
                                         <local:ColorCanvas SelectedColor="{Binding SelectedColor, RelativeSource={RelativeSource TemplatedParent}}" />
                                     </TabItem>
                                 </TabControl>
