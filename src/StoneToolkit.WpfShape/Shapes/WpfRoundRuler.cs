@@ -325,9 +325,29 @@ namespace StoneToolkit.WpfShape.Shapes
 
         #endregion
 
+        #region LabelColor
+
+        public static readonly DependencyProperty LabelColorProperty =
+            DependencyProperty.Register("LabelColor", typeof(Color), typeof(WpfRoundRuler),
+                new FrameworkPropertyMetadata(Colors.Black, FrameworkPropertyMetadataOptions.AffectsRender));
+
+        public Color LabelColor
+        {
+            get
+            {
+                return (Color)GetValue(LabelColorProperty);
+            }
+            set
+            {
+                SetValue(LabelColorProperty, value);
+            }
+        }
+
+        #endregion
+
         protected override void OnRender(DrawingContext drawingContext)
         {
-            Brush brush = new SolidColorBrush(Colors.Black);
+            Brush brush = new SolidColorBrush(LabelColor);
             Pen arcPen = new Pen(new SolidColorBrush(ArcColor), 1);
             Typeface typeface = new Typeface(Font.FontFamily, Font.FontStyle, Font.FontWeight, FontStretches.Normal);
             NumberFormatInfo numberInfo = new NumberFormatInfo();
