@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Media;
 using StoneToolkit.WpfControl.PropertyGrid.Converters;
 using StoneToolkit.WpfControl.PropertyGrid.Editors.CustomControls;
 
@@ -9,12 +10,13 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
 {
     /// <summary>
     /// 纯文本编辑器：适用于字符串与可经类型转换器往返的简单类型。
-    /// 浮点类型与 Point/Size/Vector 额外套一层显示转换器，避免出现过多小数位。
+    /// 浮点类型、Point/Size/Vector 与 PointCollection 额外套一层显示转换器，避免出现过多小数位。
     /// </summary>
     public class PlainTextPropertyEditor : PropertyEditorBase
     {
         private NumericStringConverter _numericConverter;
         private PointStringConverter _pointConverter;
+        private PointCollectionStringConverter _pointCollectionConverter;
 
         protected override FrameworkElement CreateElement(PropertyItem propertyItem)
         {
@@ -64,6 +66,16 @@ namespace StoneToolkit.WpfControl.PropertyGrid.Editors
                 }
 
                 return _pointConverter;
+            }
+
+            if (valueType == typeof(PointCollection))
+            {
+                if (_pointCollectionConverter == null)
+                {
+                    _pointCollectionConverter = new PointCollectionStringConverter(digits);
+                }
+
+                return _pointCollectionConverter;
             }
 
             return null;
