@@ -7,6 +7,14 @@
     <Company>StoneToolkit</Company>
     <Product>StoneToolkit</Product>
     <Copyright>Copyright © 2026 stone6409</Copyright>
+
+    <!--
+      程序集版本固定为 major.minor.0.0：
+      补丁版本 / 预发布号变化时不改变程序集绑定标识，避免消费端出现版本冲突。
+      注意：VersionPrefix 至少要有 major.minor 两段。
+    -->
+    <AssemblyVersion>$(VersionPrefix.Split('.')[0]).$(VersionPrefix.Split('.')[1]).0.0</AssemblyVersion>
+
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/stone6409/StoneToolkit.git</RepositoryUrl>
     <PackageProjectUrl>https://github.com/stone6409/StoneToolkit</PackageProjectUrl>

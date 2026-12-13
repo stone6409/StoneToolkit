@@ -66,6 +66,20 @@ Each library under `src/` is published as its own package on nuget.org.
 
 WPF packages require **.NET 9** (`net9.0-windows`) or **.NET Framework 4.7.2**.
 
+### Versioning
+
+`Directory.Build.props` 是唯一的版本入口：
+
+| 属性 | 取值 | 说明 |
+|---|---|---|
+| `VersionPrefix` | `1.0.0` | 包版本（`PackageVersion`）与 `Version` |
+| `AssemblyVersion` | `major.minor.0.0` | 由 `VersionPrefix` 推导，**补丁号变化不改变程序集绑定标识** |
+| `FileVersion` | 同 `AssemblyVersion` | 默认跟随 `AssemblyVersion` |
+| `InformationalVersion` | `1.0.1+<commit>` | 构建时自动附加 SourceLink 的 commit |
+
+CI 通过 `-p:Version=1.0.1` 只影响包版本与 `InformationalVersion`，不影响 `AssemblyVersion`；
+需要提升 `AssemblyVersion` 时，修改 `Directory.Build.props` 里 `VersionPrefix` 的 major/minor（至少保留 `major.minor` 两段）。
+
 ### Pack locally
 
 ```cmd
