@@ -11,6 +11,11 @@ on:
         required: false
         default: ''
 
+# Trusted Publishing 需要 OIDC token
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   pack:
     runs-on: windows-latest
@@ -56,8 +61,16 @@ jobs:
           name: nupkg
           path: artifacts/*.nupkg
 
+      # Trusted Publishing：用 GitHub OIDC token 换取 1 小时有效的临时 API key，无需保存密钥
+      - name: NuGet login (OIDC -> temporary API key)
+        if: github.ref_type == 'tag' || inputs.version != ''
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: stone6409
+
       - name: Push to nuget.org
         if: github.ref_type == 'tag' || inputs.version != ''
         run: |
-          dotnet nuget push "artifacts\*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
-          dotnet nuget push "artifacts\*.snupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push "artifacts\*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push "artifacts\*.snupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate

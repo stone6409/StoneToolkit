@@ -76,11 +76,28 @@ Packages (`*.nupkg` + `*.snupkg`) are written to `artifacts/`.
 
 ### Publish
 
+CI 使用 **Trusted Publishing**（GitHub OIDC），无需保存任何 API key。在 nuget.org 的 Trusted Publishing 策略中配置：
+
+| 字段 | 值 |
+|---|---|
+| Publisher | GitHub Actions |
+| Repository Owner | `stone6409` |
+| Repository | `StoneToolkit` |
+| Workflow | `pack.yml` |
+| Glob Patterns | `StoneToolkit.*` |
+
+打 tag 即可自动发布：
+
+```cmd
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+本地手动发布仍需 nuget.org API key：
+
 ```cmd
 dotnet nuget push artifacts\*.nupkg --api-key %NUGET_API_KEY% --source https://api.nuget.org/v3/index.json --skip-duplicate
 dotnet nuget push artifacts\*.snupkg --api-key %NUGET_API_KEY% --source https://api.nuget.org/v3/index.json --skip-duplicate
 ```
 
 Push in dependency order: `Common` → `Extension` / `Web` / `WpfCommon` → `WpfControl` → `WpfCustomControl` / `WpfUserControl` → `OpenAi` / `WpfShape`.
-
-Publishing is automated by `.github/workflows/pack.yml` on `v*` tags, using the `NUGET_API_KEY` secret.
