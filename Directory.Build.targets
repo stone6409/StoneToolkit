@@ -1,0 +1,31 @@
+﻿<Project>
+
+  <!--
+    NuGet 包内容（图标 / README）。
+    放在 .targets 中是为了在 IsPackable 完成求值之后执行；
+    跨目标框架（多 TFM）的外层构建中默认项为空，因此这里统一使用 Include 显式加入。
+  -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+
+    <!-- 包图标：128x128 PNG，打包到包根目录 -->
+    <None Include="$(MSBuildThisFileDirectory)assets\icon.png"
+          Pack="true" PackagePath="\" Visible="false" />
+
+    <!-- 项目级 ReadMe.md 优先（StoneToolkit.Common / StoneToolkit.WpfCommon） -->
+    <None Include="$(MSBuildProjectDirectory)\ReadMe.md"
+          Pack="true" PackagePath="\" Visible="false"
+          Condition="Exists('$(MSBuildProjectDirectory)\ReadMe.md')" />
+
+    <!-- 没有项目级 ReadMe.md 时，回退到仓库根 README.md -->
+    <None Include="$(MSBuildThisFileDirectory)README.md"
+          Pack="true" PackagePath="\" Visible="false"
+          Condition="!Exists('$(MSBuildProjectDirectory)\ReadMe.md')" />
+
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageReadmeFile Condition="Exists('$(MSBuildProjectDirectory)\ReadMe.md')">ReadMe.md</PackageReadmeFile>
+    <PackageReadmeFile Condition="!Exists('$(MSBuildProjectDirectory)\ReadMe.md')">README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+</Project>

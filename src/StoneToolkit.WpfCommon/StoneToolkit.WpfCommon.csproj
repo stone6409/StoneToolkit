@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFrameworks>net9.0-windows;net472</TargetFrameworks>
     <Nullable>disable</Nullable>
+    <Description>Common WPF infrastructure: MVVM base types, dialogs, theming and WPF helper extensions.</Description>
+    <PackageTags>wpf;toolkit;utilities;mvvm</PackageTags>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 

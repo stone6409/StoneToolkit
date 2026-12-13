@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFrameworks>net9.0-windows;net472</TargetFrameworks>
     <Nullable>disable</Nullable>
+    <Description>Reusable WPF user controls, including the About dialog.</Description>
+    <PackageTags>wpf;toolkit;utilities;user-controls</PackageTags>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>

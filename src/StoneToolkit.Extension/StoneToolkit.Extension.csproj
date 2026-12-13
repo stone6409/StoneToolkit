@@ -1,8 +1,10 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net9.0-windows;net472</TargetFrameworks>
 		<Nullable>disable</Nullable>
+		<Description>Extension methods and Windows utilities (registry, auto start, scheduled task, VS Code) for .NET and WPF applications.</Description>
+		<PackageTags>wpf;toolkit;utilities;extension-methods;registry</PackageTags>
 		<UseWPF>true</UseWPF>
 		<ImplicitUsings>disable</ImplicitUsings>
 	</PropertyGroup>

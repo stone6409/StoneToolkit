@@ -1,0 +1,11 @@
+﻿<Project>
+
+  <!--
+    NuGet 不会把类库的 <FrameworkReference> 写入 nuspec，
+    因此通过 buildTransitive 让消费 StoneToolkit.Web 的项目自动获得 ASP.NET Core 共享框架引用。
+  -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

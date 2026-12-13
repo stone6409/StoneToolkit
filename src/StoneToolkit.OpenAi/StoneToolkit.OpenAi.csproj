@@ -4,6 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Description>Lightweight OpenAI client wrapper built on Newtonsoft.Json.</Description>
+    <PackageTags>wpf;toolkit;utilities;openai;ai;llm</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

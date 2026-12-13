@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>disable</Nullable>
+    <Description>ASP.NET Core web infrastructure: JWT and API key authentication, HttpClient wrappers, ApiResponse and application lifecycle helpers.</Description>
+    <PackageTags>wpf;toolkit;utilities;aspnetcore;jwt;http</PackageTags>
   </PropertyGroup>
 
   <!--<ItemGroup>
@@ -13,6 +15,11 @@
 	<!--https://learn.microsoft.com/en-us/aspnet/core/fundamentals/target-aspnetcore?view=aspnetcore-10.0&tabs=visual-studio-->
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<!--NuGet 不会把类库的 FrameworkReference 写入 nuspec，需通过 buildTransitive 传递给消费方-->
+	<ItemGroup>
+		<None Update="buildTransitive\StoneToolkit.Web.props" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 	<ItemGroup>

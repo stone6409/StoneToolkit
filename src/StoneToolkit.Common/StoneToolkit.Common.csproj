@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <Nullable>disable</Nullable>
+    <Description>General-purpose base library for .NET: Serilog based logging, binary helpers, command line parsing, IPC, XML configuration, timers and utilities.</Description>
+    <PackageTags>wpf;toolkit;utilities;serilog;command-line;ipc</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

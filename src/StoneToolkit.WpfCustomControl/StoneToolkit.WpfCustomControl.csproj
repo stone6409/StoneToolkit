@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net9.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
+    <Description>Templated WPF custom controls with theme support.</Description>
+    <PackageTags>wpf;toolkit;utilities;controls;templates</PackageTags>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
