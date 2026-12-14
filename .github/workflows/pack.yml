@@ -47,19 +47,25 @@ jobs:
           Write-Host "Package version: $v"
           "version=$v" >> $env:GITHUB_OUTPUT
 
+      # NOTE: PackageOutputPath 是相对路径时会按“各项目目录”解析（dotnet pack 对每个 csproj 分别求值），
+      # 因此必须传绝对路径，否则 nupkg 会散落到 src/<Project>/artifacts/ 而不是仓库根 artifacts/。
       - name: Pack
+        shell: pwsh
         run: >
           dotnet pack StoneToolkit.slnx
           -c Release
-          -p:PackageOutputPath=artifacts
-          -p:Version=${{ steps.ver.outputs.version }}
-          -p:ContinuousIntegrationBuild=true
+          "-p:PackageOutputPath=${{ github.workspace }}/artifacts"
+          "-p:Version=${{ steps.ver.outputs.version }}"
+          "-p:ContinuousIntegrationBuild=true"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: nupkg
-          path: artifacts/*.nupkg
+          path: |
+            artifacts/*.nupkg
+            artifacts/*.snupkg
+          if-no-files-found: error
 
       # Trusted Publishing：用 GitHub OIDC token 换取 1 小时有效的临时 API key，无需保存密钥
       - name: NuGet login (OIDC -> temporary API key)
