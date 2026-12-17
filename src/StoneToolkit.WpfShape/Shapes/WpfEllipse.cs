@@ -35,7 +35,7 @@ namespace StoneToolkit.WpfShape.Shapes
         /// </summary>
         private Rect GetRenderRect()
         {
-            double thickness = Math.Abs(StrokeThickness);
+            double thickness = GetInsetThickness();
             double margin = thickness / 2d;
 
             double width = Width;

@@ -88,7 +88,7 @@ namespace StoneToolkit.WpfShape.Shapes
         /// </summary>
         private Rect GetShapeRect()
         {
-            double thickness = Math.Abs(StrokeThickness);
+            double thickness = GetInsetThickness();
             double margin = thickness / 2d;
 
             double width = Width;

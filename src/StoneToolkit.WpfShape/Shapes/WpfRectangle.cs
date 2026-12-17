@@ -13,7 +13,7 @@ namespace StoneToolkit.WpfShape.Shapes
 
         private Rect GetRenderRect()
         {
-            double penThickness = GetPen().Thickness;
+            double penThickness = GetInsetThickness();
             double margin = penThickness / 2;
             return new Rect(margin, margin,
                 Math.Max(0, Width - penThickness),

@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
@@ -22,6 +23,18 @@ namespace StoneToolkit.WpfShape.Shapes
         protected virtual void CacheDefiningGeometry()
         {
 
+        }
+
+        /// <summary>
+        /// 参与几何内缩的描边粗细：仅在真正描边（<see cref="Shape.Stroke"/> 非空）时内缩。
+        /// <para>
+        /// 无描边画刷时不内缩，否则形状会凭空缩小一个 <see cref="Shape.StrokeThickness"/>，
+        /// 宽或高不足描边粗细的薄形状（如 1px 宽的竖条）内缩后尺寸归零、完全不可见。
+        /// </para>
+        /// </summary>
+        protected double GetInsetThickness()
+        {
+            return Stroke == null ? 0d : Math.Abs(StrokeThickness);
         }
 
         public Pen GetPen()
