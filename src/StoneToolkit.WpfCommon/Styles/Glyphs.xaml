@@ -4,4 +4,20 @@
     <Geometry x:Key="UpArrowGeometry">M0,5 L4.5,.5 9,5 6,5 4.5,3.5 3,5 z</Geometry>
     <Geometry x:Key="DownArrowGeometry">M0,0 L3,0 4.5,1.5 6,0 9,0 4.5,4.5 z</Geometry>
 
+    <!-- 折叠态：指向右的 chevron（4.5 宽 9 高，与 DownArrowGeometry 的 9 宽 4.5 高配对，同在 9x9 视口内） -->
+    <Geometry x:Key="RightArrowGeometry">M0,0 L0,3 1.5,4.5 0,6 0,9 4.5,4.5 z</Geometry>
+
+    <!-- 展开/折叠箭头统一画刷：工具箱、属性网格、树共用 -->
+    <SolidColorBrush x:Key="ExpanderGlyphBrush" Color="#FF31347C" />
+
+    <!-- 展开/折叠箭头统一样式：9x9 盒内居中，Uniform 拉伸不产生额外缩放 -->
+    <Style x:Key="ExpanderGlyphStyle" TargetType="{x:Type Path}">
+        <Setter Property="Width" Value="9" />
+        <Setter Property="Height" Value="9" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Fill" Value="{StaticResource ExpanderGlyphBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
 </ResourceDictionary>

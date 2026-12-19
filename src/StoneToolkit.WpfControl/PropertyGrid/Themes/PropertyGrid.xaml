@@ -16,7 +16,6 @@
 
     <SolidColorBrush x:Key="PropertyGroupHeaderBrush" Color="#FFF0F0F0" />
     <SolidColorBrush x:Key="PropertySeparatorBrush" Color="#FFE4E4E4" />
-    <SolidColorBrush x:Key="PropertyExpanderGlyphBrush" Color="#FF31347C" />
     <!-- 模式切换图标：分类（分组列表） -->
     <DrawingImage x:Key="CategorizedImage">
         <DrawingImage.Drawing>
@@ -75,10 +74,7 @@
         </Setter>
     </Style>
 
-    <!-- 分组收起态：指向右的箭头（9 宽 4.5 高的对称 chevron，展开态改用 DownArrowGeometry） -->
-    <Geometry x:Key="GroupCollapsedArrowGeometry">M0,0 L0,3 1.5,4.5 0,6 0,9 4.5,4.5 z</Geometry>
-
-    <!-- 分组标题：可点击展开/收起 -->
+    <!-- 分组标题：可点击展开/收起。箭头几何与画刷来自 WpfCommon 的 Glyphs.xaml，与工具箱、树保持一致 -->
     <Style x:Key="PropertyGroupHeaderToggleStyle" TargetType="{x:Type ToggleButton}">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{StaticResource PropertyGroupHeaderBrush}" />
@@ -93,12 +89,9 @@
                             SnapsToDevicePixels="True">
                         <StackPanel Orientation="Horizontal" Margin="6,3,6,3">
                             <Path x:Name="GroupArrow"
-                                  Width="9" Height="9"
                                   Margin="0,0,5,0"
-                                  Stretch="Uniform"
-                                  VerticalAlignment="Center"
-                                  Fill="{StaticResource PropertyExpanderGlyphBrush}"
-                                  Data="{StaticResource GroupCollapsedArrowGeometry}" />
+                                  Style="{StaticResource ExpanderGlyphStyle}"
+                                  Data="{StaticResource RightArrowGeometry}" />
                             <ContentPresenter VerticalAlignment="Center" TextElement.FontWeight="Bold" />
                         </StackPanel>
                     </Border>
@@ -107,7 +100,7 @@
                             <Setter TargetName="GroupArrow" Property="Data" Value="{StaticResource DownArrowGeometry}" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="GroupArrow" Property="Opacity" Value="0.6" />
+                            <Setter TargetName="GroupArrow" Property="Opacity" Value="0.65" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -119,12 +112,8 @@
     <ControlTemplate x:Key="PropertyExpanderToggleTemplate" TargetType="{x:Type ToggleButton}">
         <Border Background="Transparent" Width="16" Height="16">
             <Path x:Name="ExpanderArrow"
-                  Width="9" Height="9"
-                  Stretch="Uniform"
-                  Fill="{StaticResource PropertyExpanderGlyphBrush}"
-                  Data="{StaticResource UpArrowGeometry}"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Center" />
+                  Style="{StaticResource ExpanderGlyphStyle}"
+                  Data="{StaticResource RightArrowGeometry}" />
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsChecked" Value="True">

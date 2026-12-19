@@ -5,6 +5,10 @@
     xmlns:conv="clr-namespace:StoneToolkit.WpfCommon.Converters"                
     xmlns:local="clr-namespace:StoneToolkit.WpfCommon.Controls">
 
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/StoneToolkit.WpfCommon;component/Styles/Glyphs.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <Style x:Key="TreeViewItemFocusVisual">
         <Setter Property="Control.Template">
             <Setter.Value>
@@ -23,6 +27,7 @@
     <PathGeometry x:Key="TreeArrow" Figures="M0,0 L0,6 L6,0 z"/>
     <SolidColorBrush x:Key="TreeViewItem.TreeArrow.Static.Fill" Color="Transparent"/>
     <SolidColorBrush x:Key="TreeViewItem.TreeArrow.Static.Stroke" Color="#FF989898"/>
+    <!-- 展开/折叠箭头：与工具箱、属性网格共用 Glyphs.xaml 中的 chevron 几何与画刷 -->
     <Style x:Key="ExpandCollapseToggleStyle" TargetType="ToggleButton">
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Template">
@@ -32,17 +37,17 @@
                 Width="15"
                 Height="13"
                 Background="Transparent">
-                        <Path 
+                        <Path
                     x:Name="ExpandPath"
-                    HorizontalAlignment="Left" 
-                    VerticalAlignment="Center" 
-                    Margin="1,1,1,1"
-                    Fill="{StaticResource TreeViewItem.TreeArrow.Static.Checked.Fill}"
-                    Data="M 4 0 L 8 4 L 4 8 Z"/>
+                    Style="{StaticResource ExpanderGlyphStyle}"
+                    Data="{StaticResource RightArrowGeometry}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Data" TargetName="ExpandPath" Value="M 0 4 L 8 4 L 4 8 Z"/>
+                            <Setter Property="Data" TargetName="ExpandPath" Value="{StaticResource DownArrowGeometry}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" TargetName="ExpandPath" Value="0.65"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

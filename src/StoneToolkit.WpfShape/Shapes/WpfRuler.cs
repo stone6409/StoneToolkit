@@ -155,6 +155,28 @@ namespace StoneToolkit.WpfShape.Shapes
             }
         }
 
+        public static readonly DependencyProperty TickSideProperty =
+            DependencyProperty.Register("TickSide", typeof(TickSide), typeof(WpfRuler),
+                new FrameworkPropertyMetadata(TickSide.LeftOrBottom, FrameworkPropertyMetadataOptions.AffectsRender));
+
+        /// <summary>
+        /// 刻度贴靠的矩形边。
+        /// <para><see cref="TickSide.LeftOrBottom"/>：刻度贴左边（垂直）/ 下边（水平）。</para>
+        /// <para><see cref="TickSide.RightOrTop"/>：刻度贴右边（垂直）/ 上边（水平）。</para>
+        /// <para>刻度恒朝矩形内部延伸，刻度值恒贴在刻度对边。</para>
+        /// </summary>
+        public TickSide TickSide
+        {
+            get
+            {
+                return (TickSide)GetValue(TickSideProperty);
+            }
+            set
+            {
+                SetValue(TickSideProperty, value);
+            }
+        }
+
         public static readonly DependencyProperty DecimalDigitsProperty =
             DependencyProperty.Register("DecimalDigits", typeof(int), typeof(WpfRuler),
                 new FrameworkPropertyMetadata(0, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
@@ -305,16 +327,21 @@ namespace StoneToolkit.WpfShape.Shapes
             int minorTickIntervalCount = MinorTickCount + 1;
             Pen minorTickPen = new Pen(new SolidColorBrush(MinorTickMarkColor), 1);
 
+            // 刻度恒朝矩形内部延伸，刻度值恒贴在刻度对边，故只有一个自由度：
+            // 由 TickSide 决定刻度贴哪条边（LeftOrBottom = 垂直贴左、水平贴下；RightOrTop = 垂直贴右、水平贴上）。
+            bool tickOnLeftOrBottom = TickSide == TickSide.LeftOrBottom;
+            bool labelOnLeftOrBottom = !tickOnLeftOrBottom;
+
             if (Orientation == Orientation.Horizontal)
             {
-                Point point0 = new Point(0, Height);
-                Point point1 = new Point(Width, Height);
-                drawingContext.DrawLine(linePen, point0, point1);
+                double datumY = tickOnLeftOrBottom ? Height - HalfStroke : HalfStroke;
+                double tickSign = tickOnLeftOrBottom ? -1d : 1d;
+
+                drawingContext.DrawLine(linePen, new Point(0d, datumY), new Point(Width, datumY));
 
                 for (int i = 0; i < MajorTickCount; i++)
                 {
                     double x = (double)i / majorTickIntervalCount * Width;
-                    double fontHeight = 0;
 
                     if (ShowScaleLabel)
                     {
@@ -322,15 +349,15 @@ namespace StoneToolkit.WpfShape.Shapes
                         string text = value.ToString("N", numberInfo);
                         FormattedText formattedText = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, Font.FontSize, brush, 1);
                         formattedText.TextAlignment = TextAlignment.Center;
-                        Point point = new Point(x, 0);
-                        drawingContext.DrawText(formattedText, point);
 
-                        fontHeight = formattedText.Height;
+                        double labelY = labelOnLeftOrBottom
+                            ? Height - formattedText.Height
+                            : 0d;
+
+                        drawingContext.DrawText(formattedText, new Point(x, Clamp(labelY, 0d, Height - formattedText.Height)));
                     }
 
-                    point0 = new Point(x, Height);
-                    point1 = new Point(x, Height - MajorTickMarkHeight);
-                    drawingContext.DrawLine(majorTickPen, point0, point1);
+                    drawingContext.DrawLine(majorTickPen, new Point(x, datumY), new Point(x, datumY + tickSign * MajorTickMarkHeight));
 
                     if (i < MajorTickCount - 1)
                     {
@@ -338,21 +365,19 @@ namespace StoneToolkit.WpfShape.Shapes
                         {
                             double minorX = x + (double)j / (majorTickIntervalCount * minorTickIntervalCount) * Width;
 
-                            Point minorPoint0 = new Point(minorX, Height);
-                            Point minorPoint1 = new Point(minorX, Height - MinorTickMarkHeight);
-                            drawingContext.DrawLine(minorTickPen, minorPoint0, minorPoint1);
+                            drawingContext.DrawLine(minorTickPen, new Point(minorX, datumY), new Point(minorX, datumY + tickSign * MinorTickMarkHeight));
                         }
                     }
                 }
             }
             else
             {
-                Point point0 = new Point(0, 0);
-                Point point1 = new Point(0, Height);
-                drawingContext.DrawLine(linePen, point0, point1);
+                FormattedText maxFormattedText = new FormattedText(MaxValue.ToString("N", numberInfo), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, Font.FontSize, brush, 1);
+                Size maxLabelSize = new Size(maxFormattedText.Width + 2, maxFormattedText.Height + 2);
+                double datumX = tickOnLeftOrBottom ? HalfStroke : Width - HalfStroke;
+                double tickSign = tickOnLeftOrBottom ? 1d : -1d;
 
-                FormattedText formattedText = new FormattedText(MaxValue.ToString("N", numberInfo), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, Font.FontSize, brush, 1);
-                Size maxLabelSize = new Size(formattedText.Width + 2, formattedText.Height + 2);
+                drawingContext.DrawLine(linePen, new Point(datumX, 0d), new Point(datumX, Height));
 
                 for (int i = 0; i < MajorTickCount; i++)
                 {
@@ -362,16 +387,18 @@ namespace StoneToolkit.WpfShape.Shapes
                     {
                         double value = (double)i / majorTickIntervalCount * range + MinValue;
                         string text = value.ToString("N", numberInfo);
-                        formattedText = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, Font.FontSize, brush, 1);
-                        formattedText.TextAlignment = TextAlignment.Right;
+                        FormattedText formattedText = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, Font.FontSize, brush, 1);
+                        formattedText.TextAlignment = labelOnLeftOrBottom ? TextAlignment.Left : TextAlignment.Right;
 
-                        Point point = new Point(Width, y - maxLabelSize.Height / 2);
-                        drawingContext.DrawText(formattedText, point);
+                        double labelX = labelOnLeftOrBottom ? 0d : Width;
+                        labelX = labelOnLeftOrBottom
+                            ? Clamp(labelX, 0d, Width - formattedText.Width)
+                            : Clamp(labelX, formattedText.Width, Width);
+
+                        drawingContext.DrawText(formattedText, new Point(labelX, y - maxLabelSize.Height / 2));
                     }
 
-                    point0 = new Point(0, y);
-                    point1 = new Point(MajorTickMarkHeight, y);
-                    drawingContext.DrawLine(majorTickPen, point0, point1);
+                    drawingContext.DrawLine(majorTickPen, new Point(datumX, y), new Point(datumX + tickSign * MajorTickMarkHeight, y));
 
                     if (i < MajorTickCount - 1)
                     {
@@ -379,13 +406,36 @@ namespace StoneToolkit.WpfShape.Shapes
                         {
                             double minorY = y + (double)j / (majorTickIntervalCount * minorTickIntervalCount) * Height;
 
-                            Point minorPoint0 = new Point(0, minorY);
-                            Point minorPoint1 = new Point(MinorTickMarkHeight, minorY);
-                            drawingContext.DrawLine(minorTickPen, minorPoint0, minorPoint1);
+                            drawingContext.DrawLine(minorTickPen, new Point(datumX, minorY), new Point(datumX + tickSign * MinorTickMarkHeight, minorY));
                         }
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// 轴线描边宽度的一半，用于把贴边绘制的轴线完整落在矩形内。
+        /// </summary>
+        private const double HalfStroke = 0.5d;
+
+        private static double Clamp(double value, double min, double max)
+        {
+            if (max < min)
+            {
+                max = min;
+            }
+
+            if (value < min)
+            {
+                return min;
+            }
+
+            if (value > max)
+            {
+                return max;
+            }
+
+            return value;
         }
     }
 }
