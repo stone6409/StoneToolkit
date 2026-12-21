@@ -15,12 +15,13 @@
                 <ResourceDictionary Source="pack://application:,,,/StoneToolkit.WpfCommon;component/Styles/ImageDictionary.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <Style TargetType="GridViewColumnHeader">
+            <!-- 局部隐式样式必须 BasedOn 主题隐式样式，否则会遮蔽宿主 App 的样式（深色皮肤下回落到 Aero2 白底表头） -->
+            <Style TargetType="GridViewColumnHeader" BasedOn="{StaticResource {x:Type GridViewColumnHeader}}">
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 <Setter Property="VerticalContentAlignment" Value="Stretch" />
             </Style>
 
-            <Style TargetType="ListViewItem">
+            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 <Setter Property="VerticalContentAlignment" Value="Stretch" />
             </Style>
