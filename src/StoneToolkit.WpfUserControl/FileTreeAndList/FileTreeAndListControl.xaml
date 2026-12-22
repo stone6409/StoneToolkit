@@ -31,7 +31,7 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200" />
-            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="auto" />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
 
@@ -50,7 +50,7 @@
         </TreeView>
 
         <!-- 分隔线 -->
-        <GridSplitter Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Stretch" ShowsPreview="True" Width="4" />
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Stretch" ShowsPreview="True" Width="3" />
 
         <!-- 右侧文件列表 -->
         <ListView x:Name="FileListView" Grid.Column="2" ItemsSource="{Binding Files, RelativeSource={RelativeSource AncestorType=UserControl}}" 
