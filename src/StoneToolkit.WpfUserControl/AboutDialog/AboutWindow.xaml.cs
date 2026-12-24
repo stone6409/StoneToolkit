@@ -19,6 +19,22 @@ namespace StoneToolkit.WpfUserControl.AboutDialog
             DataContext = new AboutViewModel();
         }
 
+        /// <summary>
+        /// 设置附加信息（如授权状态）。为空则隐藏该行。
+        /// 由宿主在 ShowDialog 之前调用，通用库本身不感知授权。
+        /// </summary>
+        public void SetExtraInfo(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                ExtraInfoText.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            ExtraInfoText.Text = text;
+            ExtraInfoText.Visibility = Visibility.Visible;
+        }
+
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
 

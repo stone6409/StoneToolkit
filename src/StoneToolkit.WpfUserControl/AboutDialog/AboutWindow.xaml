@@ -52,6 +52,15 @@
                       TextWrapping="Wrap"
                       MaxWidth="300"/>
 
+            <!-- 附加信息（宿主通过 SetExtraInfo 注入，如授权状态）。为空时隐藏 -->
+            <TextBlock x:Name="ExtraInfoText"
+                       Margin="0,10,0,0"
+                       FontSize="12"
+                       Foreground="Gray"
+                       TextWrapping="Wrap"
+                       MaxWidth="300"
+                       Visibility="Collapsed"/>
+
         </StackPanel>
 
         <!-- 日志文件夹信息 -->
