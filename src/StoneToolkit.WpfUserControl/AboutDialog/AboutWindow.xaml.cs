@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Navigation;
 using StoneToolkit.Common.Logging;
+using StoneToolkit.WpfUserControl.Localization;
 
 namespace StoneToolkit.WpfUserControl.AboutDialog
 {
@@ -59,7 +60,7 @@ namespace StoneToolkit.WpfUserControl.AboutDialog
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"无法打开更新页面: {ex.Message}", "错误",
+                MessageBox.Show(Strings.Format("About_CannotOpenUpdatePage", ex.Message), Strings.Get("About_ErrorTitle"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -87,7 +88,7 @@ namespace StoneToolkit.WpfUserControl.AboutDialog
                 if (!Directory.Exists(logsFolderPath))
                 {
                     SystemLogger.Warn($"日志文件夹不存在: {logsFolderPath}");
-                    MessageBox.Show($"日志文件夹不存在:\n{logsFolderPath}", "提示",
+                    MessageBox.Show(Strings.Format("About_LogsFolderMissing", logsFolderPath), Strings.Get("About_TipTitle"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -104,7 +105,7 @@ namespace StoneToolkit.WpfUserControl.AboutDialog
             catch (Exception ex)
             {
                 SystemLogger.Error($"打开日志文件夹失败: {ex.Message}", ex);
-                MessageBox.Show($"无法打开日志文件夹:\n{ex.Message}", "错误",
+                MessageBox.Show(Strings.Format("About_CannotOpenLogsFolder", ex.Message), Strings.Get("About_ErrorTitle"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -123,7 +124,7 @@ namespace StoneToolkit.WpfUserControl.AboutDialog
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"无法打开链接: {ex.Message}", "错误",
+                MessageBox.Show(Strings.Format("About_CannotOpenLink", ex.Message), Strings.Get("About_ErrorTitle"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ==================== 关于窗口 ==================== -->
+  <data name="About_Title" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="About_LogsFolderLabel" xml:space="preserve">
+    <value>Logs folder:</value>
+  </data>
+  <data name="About_OpenLogsFolder" xml:space="preserve">
+    <value>Open Logs Folder</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="About_CheckUpdate" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="About_VersionFormat" xml:space="preserve">
+    <value>Version: {0}</value>
+  </data>
+  <data name="About_DefaultDescription" xml:space="preserve">
+    <value>This is a WPF application</value>
+  </data>
+  <data name="About_TipTitle" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="About_ErrorTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="About_CannotOpenUpdatePage" xml:space="preserve">
+    <value>Cannot open the update page: {0}</value>
+  </data>
+  <data name="About_LogsFolderMissing" xml:space="preserve">
+    <value>Logs folder does not exist:&#10;{0}</value>
+  </data>
+  <data name="About_CannotOpenLogsFolder" xml:space="preserve">
+    <value>Cannot open the logs folder:&#10;{0}</value>
+  </data>
+  <data name="About_CannotOpenLink" xml:space="preserve">
+    <value>Cannot open the link: {0}</value>
+  </data>
+</root>

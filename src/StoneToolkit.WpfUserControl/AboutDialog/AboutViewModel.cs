@@ -2,6 +2,7 @@
 using System.IO;
 using System.Reflection;
 using StoneToolkit.Common.Logging;
+using StoneToolkit.WpfUserControl.Localization;
 
 namespace StoneToolkit.WpfUserControl.AboutDialog
 {
@@ -30,9 +31,10 @@ namespace StoneToolkit.WpfUserControl.AboutDialog
             var fileVersion = assembly.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
             var informationalVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
 
-            Version = !string.IsNullOrEmpty(informationalVersion)
-                ? $"版本: {informationalVersion}"
-                : $"版本: {assemblyName.Version}";
+            Version = Strings.Format("About_VersionFormat",
+                !string.IsNullOrEmpty(informationalVersion)
+                    ? informationalVersion
+                    : assemblyName.Version?.ToString() ?? string.Empty);
 
             // 版权信息
             Copyright = assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright
@@ -44,7 +46,7 @@ namespace StoneToolkit.WpfUserControl.AboutDialog
 
             // 描述信息
             Description = assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description
-                         ?? "这是一个WPF应用程序";
+                         ?? Strings.Get("About_DefaultDescription");
 
             // 构建时间
             BuildTime = GetLinkerTime(assembly).ToString("yyyy-MM-dd HH:mm:ss");

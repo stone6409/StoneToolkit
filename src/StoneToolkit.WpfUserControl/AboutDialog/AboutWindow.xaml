@@ -4,9 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:CommonConverter="clr-namespace:StoneToolkit.WpfCommon.Converters;assembly=StoneToolkit.WpfCommon"
+        xmlns:loc="clr-namespace:StoneToolkit.WpfUserControl.Localization"
         mc:Ignorable="d"
         Style="{DynamicResource ThemeWindowStyle}"
-        Title="关于" Width="540" Height="420" ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Loaded="Window_Loaded">
+        Title="{loc:Loc About_Title}" Width="540" Height="420" ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Loaded="Window_Loaded">
     <Window.Resources>
         <Style TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Center"/>
@@ -14,8 +15,9 @@
         </Style>
 
         <!-- 局部隐式样式必须 BasedOn 主题隐式样式，否则会遮蔽宿主 App 的样式（深色皮肤下回落到 Aero2 浅色按钮） -->
+        <!-- 用 MinWidth 而非 Width：英文文案比中文长，固定宽度会截断文字 -->
         <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Width" Value="80"/>
+            <Setter Property="MinWidth" Value="80"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="Margin" Value="10"/>
         </Style>
@@ -70,7 +72,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="日志文件夹:"
+            <TextBlock Text="{loc:Loc About_LogsFolderLabel}"
                        HorizontalAlignment="Left"/>
 
             <TextBox Grid.Column="1" Text="{Binding LogsFolderPath, Mode=OneWay}" IsReadOnly="True"
@@ -78,9 +80,9 @@
                        HorizontalAlignment="Stretch" 
                      VerticalContentAlignment="Center" />
 
-            <Button Grid.Column="2" Content="打开日志文件夹"
+            <Button Grid.Column="2" Content="{loc:Loc About_OpenLogsFolder}"
                     Click="OpenLogsFolderButton_Click"
-                    Width="100"
+                    MinWidth="100"
                     Margin="5,0,0,0"
                     HorizontalAlignment="Left" />
         </Grid>
@@ -88,10 +90,10 @@
         <!-- 按钮区域 -->
         <Border Grid.Row="2" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Content="关闭" 
+                <Button Content="{loc:Loc About_Close}" 
                         Click="OkButton_Click"/>
 
-                <Button Content="检查更新" 
+                <Button Content="{loc:Loc About_CheckUpdate}" 
                         Click="CheckUpdateButton_Click"
                         Visibility="{Binding ShowUpdateButton, Converter={StaticResource BoolToVisibilityConverter}}"/>
             </StackPanel>
